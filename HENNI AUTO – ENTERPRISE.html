@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HENNI AUTO – ENTERPRISE | قطع غيار السيارات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="theme-color" content="#0b2459">
+  <style>
+    :root {
+      --bg-main: radial-gradient(circle at 50% 18%, #1d5bd6 0%, #0d2e75 48%, #061438 100%);
+      --card-bg: rgba(10, 31, 77, 0.88);
+      --border-gold: #f5c542;
+      --text-main: #ffffff;
+      --text-muted: #dbeafe;
+      --input-bg: #f0f9ff;
+      --input-text: #0f172a;
+      --font-scale: 1;
+    }
+
+    body.theme-navy-gold {
+      --bg-main: radial-gradient(circle at 50% 18%, #1d5bd6 0%, #0d2e75 48%, #061438 100%);
+      --card-bg: rgba(10, 31, 77, 0.88);
+      --border-gold: #f5c542;
+      --text-main: #ffffff;
+      --text-muted: #dbeafe;
+      --input-bg: #f0f9ff;
+      --input-text: #0f172a;
+    }
+    body.theme-black-gold {
+      --bg-main: radial-gradient(circle at 50% 20%, #374151 0%, #1f2937 55%, #111827 100%);
+      --card-bg: rgba(31, 41, 55, 0.90);
+      --border-gold: #facc15;
+      --text-main: #fefce8;
+      --text-muted: #e5e7eb;
+      --input-bg: #fef9c3;
+      --input-text: #111827;
+    }
+    body.theme-sky {
+      --bg-main: radial-gradient(circle at 50% 20%, #38bdf8 0%, #0284c7 55%, #075985 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --border-gold: #0369a1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --input-bg: #e0f2fe;
+      --input-text: #000000;
+    }
+    body.theme-green {
+      --bg-main: radial-gradient(circle at 50% 20%, #10b981 0%, #047857 55%, #064e3b 100%);
+      --card-bg: rgba(6, 78, 59, 0.90);
+      --border-gold: #fbbf24;
+      --text-main: #ecfdf5;
+      --text-muted: #d1fae5;
+      --input-bg: #ecfdf5;
+      --input-text: #064e3b;
+    }
+    body.theme-silver {
+      --bg-main: radial-gradient(circle at 50% 20%, #94a3b8 0%, #475569 55%, #1e293b 100%);
+      --card-bg: rgba(30, 41, 59, 0.90);
+      --border-gold: #e2e8f0;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --input-bg: #f1f5f9;
+      --input-text: #0f172a;
+    }
+    body.theme-white {
+      --bg-main: radial-gradient(circle at 50% 20%, #ffffff 0%, #e2e8f0 60%, #cbd5e1 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --border-gold: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --input-bg: #e0f2fe;
+      --input-text: #0f172a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: var(--bg-main);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 122px;
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: hidden;
+    }
+
+    .gold-title {
+      background: linear-gradient(180deg, #fff7b2 0%, #f5c542 52%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
+    }
+
+    .pill-gold {
+      background: linear-gradient(180deg, #0b2663 0%, #061538 100%);
+      border: 2.5px solid #f5c542;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .home-tile {
+      border-radius: 1.35rem;
+      padding: 0.95rem 0.55rem;
+      border: 2.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .home-tile:active { transform: scale(0.95); filter: brightness(1.12); }
+
+    .tile-green { background: linear-gradient(180deg, #4ade80 0%, #16a34a 52%, #14532d 100%); border-color: #bbf7d0; }
+    .tile-blue { background: linear-gradient(180deg, #38bdf8 0%, #2563eb 55%, #1e3a8a 100%); border-color: #bae6fd; }
+    .tile-orange { background: linear-gradient(180deg, #fb923c 0%, #ea580c 55%, #7c2d12 100%); border-color: #fed7aa; }
+    .tile-purple { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 55%, #3b0764 100%); border-color: #e9d5ff; }
+    .tile-teal { background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 55%, #134e4a 100%); border-color: #99f6e4; }
+    .tile-royal { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 55%, #172554 100%); border-color: #93c5fd; }
+    .tile-slate { background: linear-gradient(180deg, #64748b 0%, #334155 55%, #0f172a 100%); border-color: #cbd5e1; }
+    .tile-red { background: linear-gradient(180deg, #f87171 0%, #dc2626 55%, #7f1d1d 100%); border-color: #fecaca; }
+    .tile-about { background: linear-gradient(180deg, #2563eb 0%, #1e40af 55%, #0f172a 100%); border-color: #bfdbfe; }
+
+    .surface-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color: var(--text-main);
+    }
+
+    .app-input {
+      background-color: var(--input-bg) !important;
+      color: var(--input-text) !important;
+      border: 2px solid var(--border-gold);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      width: 100%;
+      font-weight: 800;
+      outline: none;
+    }
+    .app-input:focus { box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.45); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px;
+        z-index: 99999;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="theme-navy-gold">
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-6" style="background: var(--bg-main);">
+    <div class="surface-card rounded-3xl p-6 w-full max-w-sm text-center space-y-4">
+      <div class="text-4xl text-yellow-400"><i class="fas fa-lock"></i></div>
+      <h2 class="text-2xl font-black gold-title" id="lockStoreName">HENNI AUTO</h2>
+      <p class="text-sm opacity-90" data-i18n="enter_pin">أدخل رمز الحماية (PIN) للدخول</p>
+      <input type="password" id="lockPinInput" maxlength="8" inputmode="numeric" class="app-input text-center text-2xl tracking-widest" placeholder="••••">
+      <button type="button" onclick="unlockApp()" class="w-full py-3 rounded-xl font-black text-slate-900 bg-gradient-to-r from-yellow-300 to-amber-500 shadow-lg">
+        <i class="fas fa-unlock ml-2"></i><span data-i18n="unlock">فتح التطبيق</span>
+      </button>
+      <p id="lockError" class="text-red-400 text-sm font-bold hidden">رمز الحماية غير صحيح</p>
+    </div>
+  </div>
+
+  <!-- SUB-SECTION TOP BAR (Shown only outside Home) -->
+  <div id="subTopBar" class="hidden sticky top-0 z-40 px-3 py-2 bg-slate-950/90 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <button type="button" onclick="navigate('home')" class="px-3.5 py-2 rounded-xl bg-blue-600 border border-yellow-400 text-white font-black text-sm flex items-center gap-2">
+        <i class="fas fa-home"></i><span data-i18n="home">الرئيسية</span>
+      </button>
+      <div class="flex items-center gap-2 font-black text-sm sm:text-base gold-title">
+        <i class="fas fa-crown text-yellow-400"></i>
+        <span id="subBarBrand">HENNI AUTO</span>
+      </div>
+      <button type="button" onclick="navigate('settings')" class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-blue-900 border-2 border-yellow-400 text-white flex items-center justify-center shadow">
+        <i class="fas fa-cog text-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-3 pt-2">
+
+    <!-- ================= HOME SCREEN (MATCHING REFERENCE IMAGE) ================= -->
+    <section id="sec-home" class="app-section space-y-2.5">
+      <!-- Top Banner -->
+      <div class="relative rounded-3xl overflow-hidden border-2 border-yellow-400 shadow-2xl px-3 py-3" style="background: linear-gradient(90deg, #061844 0%, #1649b8 48%, #071b4a 100%);">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Crown Left -->
+          <div class="flex items-center gap-2">
+            <div class="text-4xl sm:text-5xl text-yellow-400 drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)]">
+              <i class="fas fa-crown"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-2xl sm:text-4xl font-black italic tracking-wide gold-title" id="homeBrandName">HENNI AUTO</div>
+              <div class="text-xs sm:text-base font-extrabold text-white drop-shadow" id="homeSubAr">قطع غيار السيارات</div>
+              <div class="text-xs sm:text-sm font-black text-yellow-300 drop-shadow" id="homeSubFr">Pièces Automobile</div>
+            </div>
+          </div>
+
+          <!-- Car Graphic + Gear Button -->
+          <div class="flex items-center gap-2">
+            <div class="hidden xs:flex sm:flex flex-col items-end">
+              <svg viewBox="0 0 180 70" class="w-28 sm:w-36 h-auto drop-shadow-[0_6px_8px_rgba(0,0,0,0.6)]" aria-hidden="true">
+                <path d="M18 46 L30 28 Q38 20 56 19 L115 19 Q132 20 144 30 L166 38 Q172 41 171 49 L162 52 L144 52 A14 14 0 0 1 116 52 L64 52 A14 14 0 0 1 36 52 L14 50 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                <path d="M44 25 L62 23 L108 23 L124 33 L42 33 Z" fill="#0f172a" opacity="0.82"/>
+                <circle cx="50" cy="52" r="12" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+                <circle cx="50" cy="52" r="5" fill="#94a3b8"/>
+                <circle cx="130" cy="52" r="12" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+                <circle cx="130" cy="52" r="5" fill="#94a3b8"/>
+              </svg>
+              <span class="text-[10px] font-bold text-yellow-200" dir="ltr" id="homePhoneBadge">0666300849</span>
+            </div>
+            <button type="button" id="homeSettingsBtn" onclick="navigate('settings')" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-blue-400 via-blue-700 to-slate-900 border-2 border-yellow-300 text-white flex items-center justify-center shadow-xl active:scale-90 transition shrink-0" title="الإعدادات">
+              <i class="fas fa-cog text-2xl"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Gold Curve Accent -->
+        <div class="h-1.5 w-full mt-2 rounded-full bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-90"></div>
+      </div>
+
+      <!-- Welcome Pill + Live Date & Time -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="pill-gold rounded-full px-5 py-1.5 w-full sm:flex-1 flex items-center justify-center gap-2">
+          <img id="homeAvatarMini" src="" alt="" class="hidden w-6 h-6 rounded-full object-cover border border-yellow-400">
+          <span class="text-base sm:text-xl font-black italic text-white tracking-wide" id="homeWelcomeText">Bienvenue Ahmed Henni</span>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <div class="pill-gold rounded-full px-4 py-1.5 flex items-center gap-2 text-xs sm:text-sm font-black text-white" dir="ltr">
+            <i class="far fa-calendar-alt text-yellow-300"></i>
+            <span id="homeLiveDate">26 / 12 / 2026</span>
+          </div>
+          <div class="pill-gold rounded-full px-4 py-1.5 flex items-center gap-2 text-xs sm:text-sm font-black text-yellow-300" dir="ltr">
+            <i class="far fa-clock text-white"></i>
+            <span id="homeLiveTime">00:00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3x3 Glossy Tiles Grid -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 pt-0.5">
+        <button type="button" onclick="navigate('sales')" class="home-tile tile-green">
+          <i class="fas fa-shopping-cart text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_sales">مبيعات اليوم</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_sales">بيع جديد</span>
+        </button>
+
+        <button type="button" onclick="navigate('returns')" class="home-tile tile-blue">
+          <i class="fas fa-undo-alt text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_returns">الاسترداد</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_returns">إرجاع القطع</span>
+        </button>
+
+        <button type="button" onclick="navigate('expenses')" class="home-tile tile-orange">
+          <i class="fas fa-coins text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_expenses">المصروف اليومي</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_expenses">مصاريف المحل</span>
+        </button>
+
+        <button type="button" onclick="navigate('debts')" class="home-tile tile-purple">
+          <i class="fas fa-handshake text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_debts">الديون</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_debts">زبائن و تجار</span>
+        </button>
+
+        <button type="button" onclick="navigate('reports')" class="home-tile tile-teal">
+          <i class="fas fa-chart-line text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_reports">الاحصائيات</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_reports">تقارير و أرباح</span>
+        </button>
+
+        <button type="button" onclick="navigate('catalog')" class="home-tile tile-royal">
+          <i class="fas fa-box-open text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_catalog">كتالوج القطع</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_catalog">بحث و معلومات</span>
+        </button>
+
+        <button type="button" onclick="navigate('print')" class="home-tile tile-slate">
+          <i class="fas fa-print text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_print">طباعة الفواتير</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_print">تقارير و وصلات</span>
+        </button>
+
+        <button type="button" onclick="exitOrLockApp()" class="home-tile tile-red">
+          <i class="fas fa-power-off text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_exit">خروج</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_exit">من التطبيق</span>
+        </button>
+
+        <button type="button" onclick="navigate('about')" class="home-tile tile-about">
+          <i class="fas fa-info-circle text-3xl sm:text-4xl mb-1 drop-shadow"></i>
+          <span class="text-sm sm:text-lg font-black leading-tight" data-i18n="menu_about">حول التطبيق</span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-yellow-200" data-i18n="sub_about">معلومات البرنامج</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SALES SECTION ================= -->
+    <section id="sec-sales" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <div class="flex items-center justify-between border-b border-yellow-400/40 pb-2 mb-3">
+          <h2 class="text-xl font-black text-green-400"><i class="fas fa-shopping-cart ml-2"></i>مبيعات اليوم</h2>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-green-600/30 border border-green-400" id="salesBadge">0 دج</span>
+        </div>
+        <form id="saleForm" onsubmit="submitSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">الريفيرونس (Référence)</label>
+            <input type="text" id="saleRef" list="catalogRefList" oninput="autofillSaleByRef()" class="app-input" placeholder="مثال: FLT-204">
+            <datalist id="catalogRefList"></datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم القطعة *</label>
+            <input type="text" id="saleName" list="catalogNameList" oninput="autofillSaleByName()" required class="app-input" placeholder="اسم القطعة">
+            <datalist id="catalogNameList"></datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">سعر البيع (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="salePrice" min="0" step="any" required oninput="calcSaleMath()" class="app-input" placeholder="0">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الكمية *</label>
+            <input type="number" id="saleQty" min="1" step="1" value="1" required oninput="calcSaleMath()" class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ثمن الشراء (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="saleCost" min="0" step="any" required oninput="calcSaleMath()" class="app-input" placeholder="0">
+          </div>
+          <div class="rounded-xl p-2.5 bg-black/30 border border-yellow-400/50 flex flex-col justify-center text-xs sm:text-sm font-black">
+            <div>مجموع البيع: <span id="saleTotalPrev" class="text-green-400">0</span></div>
+            <div>تكلفة الشراء: <span id="saleCostPrev" class="text-sky-300">0</span></div>
+            <div>الربح: <span id="saleProfitPrev" class="text-yellow-300">0</span></div>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <button type="submit" class="w-full py-3 rounded-xl font-black text-white bg-gradient-to-r from-green-500 to-emerald-700 border border-green-200 shadow-lg">
+              <i class="fas fa-check-circle ml-2"></i>تأكيد وحفظ عملية البيع
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="surface-card rounded-2xl p-4">
+        <h3 class="text-base font-black text-yellow-300 mb-2"><i class="fas fa-history ml-2"></i>سجل المبيعات</h3>
+        <div id="salesList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ================= RETURNS SECTION ================= -->
+    <section id="sec-returns" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <h2 class="text-xl font-black text-sky-400 border-b border-yellow-400/40 pb-2 mb-3">
+          <i class="fas fa-undo-alt ml-2"></i>الاسترداد وإرجاع القطع
+        </h2>
+        <form id="returnForm" onsubmit="submitReturn(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">ربط بعملية بيع أصلية (اختياري)</label>
+            <select id="retSaleSelect" onchange="onReturnSaleSelected()" class="app-input">
+              <option value="">-- إدخال مباشر بدون ربط --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم القطعة المسترجعة *</label>
+            <input type="text" id="retName" required class="app-input" placeholder="اسم القطعة">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ثمن القطعة المسترجعة (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="retPrice" min="0" step="any" required class="app-input" placeholder="0">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الربح المراد خصمه تلقائياً (<span class="cur-lbl">دج</span>)</label>
+            <input type="number" id="retProfit" min="0" step="any" value="0" class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ملاحظة</label>
+            <input type="text" id="retNote" class="app-input" placeholder="سبب الاسترداد">
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full py-3 rounded-xl font-black text-white bg-gradient-to-r from-sky-500 to-blue-700 border border-sky-200 shadow-lg">
+              <i class="fas fa-undo ml-2"></i>تسجيل الاسترداد وتصحيح الأرباح
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="surface-card rounded-2xl p-4">
+        <h3 class="text-base font-black text-yellow-300 mb-2">سجل الاستردادات</h3>
+        <div id="returnsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+      <div class="surface-card rounded-2xl p-4">
+        <h3 class="text-sm font-black text-sky-300 mb-2"><i class="fas fa-shield-alt ml-1"></i>سجل التدقيق (Audit Log)</h3>
+        <div id="auditLogList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPENSES SECTION ================= -->
+    <section id="sec-expenses" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <h2 class="text-xl font-black text-orange-400 border-b border-yellow-400/40 pb-2 mb-3">
+          <i class="fas fa-coins ml-2"></i>المصروف اليومي
+        </h2>
+        <form id="expenseForm" onsubmit="submitExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="hidden" id="expEditId">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم المصروف *</label>
+            <input type="text" id="expName" required class="app-input" placeholder="مثال: فاتورة الكهرباء">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">التصنيف *</label>
+            <select id="expCat" class="app-input">
+              <option value="النقل">النقل</option>
+              <option value="الكهرباء">الكهرباء</option>
+              <option value="العمال">العمال</option>
+              <option value="مستلزمات المحل">مستلزمات المحل</option>
+              <option value="مصاريف أخرى">مصاريف أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">المبلغ (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="expAmount" min="0" step="any" required class="app-input" placeholder="0">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ملاحظة اختيارية</label>
+            <input type="text" id="expNote" class="app-input">
+          </div>
+          <div class="sm:col-span-2 flex gap-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-orange-500 to-red-600 border border-orange-200 shadow-lg">
+              <i class="fas fa-save ml-2"></i>حفظ المصروف
+            </button>
+            <button type="button" id="expCancelBtn" onclick="resetExpenseForm()" class="hidden px-4 py-3 rounded-xl font-bold bg-slate-600 text-white">إلغاء</button>
+          </div>
+        </form>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="surface-card rounded-2xl p-3 text-center">
+          <div class="text-xs opacity-80">مصاريف اليوم</div>
+          <div class="text-xl font-black text-orange-400" id="expTodayTotal">0 دج</div>
+        </div>
+        <div class="surface-card rounded-2xl p-3 text-center">
+          <div class="text-xs opacity-80">مصاريف الشهر</div>
+          <div class="text-xl font-black text-red-400" id="expMonthTotal">0 دج</div>
+        </div>
+      </div>
+      <div class="surface-card rounded-2xl p-4">
+        <h3 class="text-base font-black text-yellow-300 mb-2">سجل المصاريف</h3>
+        <div id="expensesList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ================= DEBTS SECTION ================= -->
+    <section id="sec-debts" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <h2 class="text-xl font-black text-purple-300 border-b border-yellow-400/40 pb-2 mb-3">
+          <i class="fas fa-handshake ml-2"></i>إضافة دين جديد
+        </h2>
+        <form id="debtForm" onsubmit="submitDebt(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <input type="hidden" id="debtEditId">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم المدين *</label>
+            <input type="text" id="debtName" required class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
+            <input type="tel" id="debtPhone" required dir="ltr" class="app-input" placeholder="06xxxxxxxx">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم القطعة *</label>
+            <input type="text" id="debtItem" required class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ثمن القطعة (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="debtPrice" min="0" step="any" required oninput="calcDebtMath()" class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الكمية *</label>
+            <input type="number" id="debtQty" min="1" step="1" value="1" required oninput="calcDebtMath()" class="app-input">
+          </div>
+          <div class="rounded-xl p-2.5 bg-black/30 border border-purple-400/50 flex items-center justify-center font-black">
+            المجموع: <span id="debtTotalPrev" class="text-purple-300 mx-1">0</span> <span class="cur-lbl">دج</span>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 flex gap-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-purple-500 to-indigo-700 border border-purple-200 shadow-lg">
+              <i class="fas fa-plus-circle ml-2"></i>حفظ الدين
+            </button>
+            <button type="button" id="debtCancelBtn" onclick="resetDebtForm()" class="hidden px-4 py-3 rounded-xl font-bold bg-slate-600 text-white">إلغاء</button>
+          </div>
+        </form>
+      </div>
+      <div id="debtsList" class="space-y-3"></div>
+      <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-black text-base">المجموع الكلي للديون المتبقية:</span>
+        <span class="text-2xl font-black text-yellow-300" id="totalRemainingDebts">0 دج</span>
+      </div>
+    </section>
+
+    <!-- ================= CATALOG SECTION ================= -->
+    <section id="sec-catalog" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <h2 class="text-xl font-black text-sky-300 border-b border-yellow-400/40 pb-2 mb-3">
+          <i class="fas fa-box-open ml-2"></i>كتالوج قطع الغيار والمخزون
+        </h2>
+        <form id="catalogForm" onsubmit="submitCatalog(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <input type="hidden" id="catEditId">
+          <div>
+            <label class="block text-xs font-bold mb-1">الريفيرونس *</label>
+            <input type="text" id="catRef" required class="app-input" placeholder="مثال: FLT-204">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم القطعة *</label>
+            <input type="text" id="catName" required class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ثمن الشراء (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="catCost" min="0" step="any" required class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">سعر البيع (<span class="cur-lbl">دج</span>) *</label>
+            <input type="number" id="catPrice" min="0" step="any" required class="app-input">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الكمية *</label>
+            <input type="number" id="catQty" min="0" step="1" value="1" required class="app-input">
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-blue-500 to-indigo-700 border border-sky-200 shadow">
+              <i class="fas fa-save ml-1"></i>حفظ القطعة
+            </button>
+            <button type="button" id="catCancelBtn" onclick="resetCatalogForm()" class="hidden px-3 py-3 rounded-xl font-bold bg-slate-600 text-white">إلغاء</button>
+          </div>
+        </form>
+      </div>
+      <div class="surface-card rounded-2xl p-4">
+        <input type="text" id="catSearch" oninput="renderCatalog()" class="app-input mb-3" placeholder="بحث بالاسم أو الريفيرونس...">
+        <div id="catalogList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS SECTION ================= -->
+    <section id="sec-reports" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-yellow-400/40 pb-2 mb-4">
+          <h2 class="text-xl font-black text-yellow-300"><i class="fas fa-chart-line ml-2"></i>التقارير والإحصائيات</h2>
+          <div class="flex gap-1.5 flex-wrap">
+            <button type="button" onclick="setReportPeriod('daily')" id="rep-daily" class="rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-yellow-400 text-slate-900">يومي</button>
+            <button type="button" onclick="setReportPeriod('weekly')" id="rep-weekly" class="rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-white/15">أسبوعي</button>
+            <button type="button" onclick="setReportPeriod('monthly')" id="rep-monthly" class="rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-white/15">شهري</button>
+            <button type="button" onclick="setReportPeriod('yearly')" id="rep-yearly" class="rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-white/15">سنوي</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="reportsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRINT SECTION ================= -->
+    <section id="sec-print" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4">
+        <h2 class="text-xl font-black text-yellow-300 border-b border-yellow-400/40 pb-2 mb-3">
+          <i class="fas fa-print ml-2"></i>طباعة الفواتير والتقارير
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="printDailyReport()" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-green-800 border border-green-300 font-black text-white shadow">
+            <i class="fas fa-file-invoice-dollar text-2xl mb-2 block"></i>طباعة التقرير اليومي
+          </button>
+          <button type="button" onclick="printDebtsReport()" class="p-4 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-800 border border-purple-300 font-black text-white shadow">
+            <i class="fas fa-address-book text-2xl mb-2 block"></i>طباعة كشف الديون
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="sec-about" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-6 text-center space-y-3">
+        <i class="fas fa-crown text-5xl text-yellow-400"></i>
+        <h2 class="text-2xl font-black gold-title">HENNI AUTO – ENTERPRISE</h2>
+        <p class="text-sm opacity-90">نظام متكامل لإدارة محل قطع غيار السيارات دون إنترنت مع حفظ دائم للبيانات.</p>
+        <div class="bg-black/25 rounded-xl p-4 inline-block text-sm space-y-1 border border-yellow-400/40">
+          <div><strong class="text-yellow-300">المالك:</strong> <span id="aboutOwner">Ahmed Henni</span></div>
+          <div><strong class="text-yellow-300">الهاتف:</strong> <span dir="ltr" id="aboutPhone">0666300849</span></div>
+          <div><strong class="text-yellow-300">التخزين:</strong> LocalStorage (Zero Mock Data)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS SECTION ================= -->
+    <section id="sec-settings" class="app-section hidden space-y-4 mt-2">
+      <div class="surface-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between border-b border-yellow-400/40 pb-2">
+          <h2 class="text-xl font-black text-yellow-300"><i class="fas fa-cog ml-2"></i>إعدادات النظام</h2>
+          <button type="button" onclick="navigate('home')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black">رجوع للرئيسية</button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/20 border border-white/15 space-y-3">
+          <h3 class="font-black text-sm text-yellow-300">بيانات المحل والترحيب</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المحل</label>
+              <input type="text" id="setStoreName" class="app-input">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">العملة</label>
+              <input type="text" id="setCurrency" class="app-input">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الاسم / الترحيب</label>
+              <input type="text" id="setOwnerName" class="app-input">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">رقم الهاتف</label>
+              <input type="tel" id="setOwnerPhone" dir="ltr" class="app-input">
+            </div>
+          </div>
+          <button type="button" onclick="saveSettingsFromUI()" class="w-full py-2.5 rounded-xl font-black text-slate-900 bg-gradient-to-r from-yellow-300 to-amber-500 shadow">
+            <i class="fas fa-save ml-1"></i>حفظ بيانات المحل والإعدادات
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/20 border border-white/15 space-y-2">
+          <h3 class="font-black text-sm text-yellow-300">الأنماط والألوان (6 أنماط)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="setTheme('navy-gold')" class="p-2.5 rounded-xl font-bold text-xs text-white border-2 border-yellow-400" style="background:linear-gradient(135deg,#0b2459,#1543a3);">الأزرق البحري والذهبي</button>
+            <button type="button" onclick="setTheme('black-gold')" class="p-2.5 rounded-xl font-bold text-xs text-yellow-300 border-2 border-yellow-400" style="background:linear-gradient(135deg,#1f2937,#374151);">الأسود والذهبي</button>
+            <button type="button" onclick="setTheme('sky')" class="p-2.5 rounded-xl font-bold text-xs text-slate-900 border-2 border-sky-400" style="background:linear-gradient(135deg,#e0f2fe,#38bdf8);">الأزرق السماوي</button>
+            <button type="button" onclick="setTheme('green')" class="p-2.5 rounded-xl font-bold text-xs text-emerald-100 border-2 border-amber-400" style="background:linear-gradient(135deg,#064e3b,#047857);">الأخضر الفاخر</button>
+            <button type="button" onclick="setTheme('silver')" class="p-2.5 rounded-xl font-bold text-xs text-white border-2 border-slate-300" style="background:linear-gradient(135deg,#334155,#64748b);">الرمادي والفضي</button>
+            <button type="button" onclick="setTheme('white')" class="p-2.5 rounded-xl font-bold text-xs text-slate-900 border-2 border-blue-700" style="background:linear-gradient(135deg,#ffffff,#e2e8f0);">الأبيض الكلاسيكي</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/20 border border-white/15 space-y-2">
+          <h3 class="font-black text-sm text-yellow-300">الصور والخلفية (اختياري)</h3>
+          <div class="flex flex-wrap gap-2">
+            <label class="flex-1 py-2.5 px-3 rounded-xl font-black text-xs bg-blue-600 text-white text-center cursor-pointer">
+              <i class="fas fa-image ml-1"></i>رفع صورة الخلفية
+              <input type="file" accept="image/*" class="hidden" onchange="uploadBg(event)">
+            </label>
+            <button type="button" onclick="clearBg()" class="py-2.5 px-3 rounded-xl font-black text-xs bg-red-600 text-white">إزالة الخلفية</button>
+            <label class="flex-1 py-2.5 px-3 rounded-xl font-black text-xs bg-indigo-600 text-white text-center cursor-pointer">
+              <i class="fas fa-user-circle ml-1"></i>صورة شخصية
+              <input type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)">
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-black/20 border border-white/15">
+          <div>
+            <label class="block text-xs font-bold mb-1">اللغة</label>
+            <select id="setLang" onchange="saveSettingsFromUI()" class="app-input">
+              <option value="ar">العربية</option>
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">حجم الخط: <span id="fontScaleLabel">100%</span></label>
+            <input type="range" id="setFontScale" min="0.85" max="1.25" step="0.05" value="1" oninput="saveSettingsFromUI()" class="w-full accent-yellow-400 mt-2">
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/20 border border-white/15 space-y-2">
+          <h3 class="font-black text-sm text-yellow-300">الصوت (معطل افتراضياً)</h3>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+              <input type="checkbox" id="setSoundEnabled" onchange="saveSettingsFromUI()" class="w-5 h-5 accent-yellow-400">
+              <span>تفعيل أصوات الضغط</span>
+            </label>
+            <button type="button" onclick="playSound(true)" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold">تجربة الصوت</button>
+          </div>
+          <select id="setSoundType" onchange="saveSettingsFromUI()" class="app-input text-sm">
+            <option value="soft">نغمة ناعمة</option>
+            <option value="click">نقرة خفيفة</option>
+            <option value="chime">رنين لطيف</option>
+          </select>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/20 border border-white/15 space-y-2">
+          <h3 class="font-black text-sm text-yellow-300">قفل التطبيق برمز PIN</h3>
+          <input type="password" id="setPin" maxlength="8" inputmode="numeric" class="app-input" placeholder="رمز PIN">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="savePin()" class="flex-1 py-2 px-3 rounded-xl font-black text-xs bg-blue-600 text-white">تفعيل / حفظ PIN</button>
+            <button type="button" onclick="clearPin()" class="py-2 px-3 rounded-xl font-black text-xs bg-slate-600 text-white">إلغاء PIN</button>
+            <button type="button" onclick="lockNow()" class="py-2 px-3 rounded-xl font-black text-xs bg-amber-500 text-slate-900">قفل الآن</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-white/15">
+          <button type="button" onclick="exportBackup()" class="py-3 px-3 rounded-xl font-black text-xs bg-emerald-600 text-white">نسخ احتياطي (JSON)</button>
+          <label class="py-3 px-3 rounded-xl font-black text-xs bg-sky-600 text-white text-center cursor-pointer">
+            استرجاع (JSON)
+            <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
+          </label>
+          <button type="button" onclick="confirmWipeAll()" class="py-3 px-3 rounded-xl font-black text-xs bg-red-600 text-white">مسح البيانات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FIXED BOTTOM KPI BAR + FOOTER STRIP (MATCHING REFERENCE IMAGE) -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-[#05112c]/95 backdrop-blur-md border-t-2 border-yellow-400 px-2 pt-1.5 pb-1.5 shadow-2xl">
+    <div class="max-w-4xl mx-auto space-y-1">
+      <div class="rounded-2xl border-2 border-yellow-400 bg-gradient-to-r from-[#071a47] via-[#0e2d73] to-[#071a47] px-2 py-1.5 flex items-center justify-between gap-1.5 shadow-inner">
+        <div class="hidden sm:flex items-center gap-1 px-1 shrink-0">
+          <span class="px-2 py-1 rounded-lg bg-yellow-400 text-slate-950 font-black text-xs shadow">DA</span>
+        </div>
+        <button type="button" onclick="navigate('returns')" class="flex-1 text-center leading-tight py-0.5 rounded-lg hover:bg-white/5">
+          <div class="text-[10px] sm:text-xs font-bold text-white/90">الاستردادات</div>
+          <div class="text-xs sm:text-base font-black text-sky-400" id="kpiReturns">0 دج</div>
+        </button>
+        <div class="w-px h-8 bg-yellow-400/50"></div>
+        <button type="button" onclick="navigate('expenses')" class="flex-1 text-center leading-tight py-0.5 rounded-lg hover:bg-white/5">
+          <div class="text-[10px] sm:text-xs font-bold text-white/90">المصاريف</div>
+          <div class="text-xs sm:text-base font-black text-red-400" id="kpiExpenses">0 دج</div>
+        </button>
+        <div class="w-px h-8 bg-yellow-400/50"></div>
+        <button type="button" onclick="navigate('reports')" class="flex-1 text-center leading-tight py-0.5 rounded-lg hover:bg-white/5">
+          <div class="text-[10px] sm:text-xs font-bold text-white/90">الربح الصافي</div>
+          <div class="text-xs sm:text-base font-black text-yellow-300" id="kpiProfit">0 دج</div>
+        </button>
+        <div class="w-px h-8 bg-yellow-400/50"></div>
+        <button type="button" onclick="navigate('sales')" class="flex-1 text-center leading-tight py-0.5 rounded-lg hover:bg-white/5">
+          <div class="text-[10px] sm:text-xs font-bold text-white/90">مبيعات اليوم</div>
+          <div class="text-xs sm:text-base font-black text-green-400" id="kpiSales">0 دج</div>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-2 text-[11px] font-black text-white/90">
+        <span class="opacity-80">HENNI AUTO</span>
+        <span class="px-4 py-0.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 shadow border border-yellow-100">
+          <i class="fas fa-crown ml-1"></i>تاج العرب – HENNI AUTO
+        </span>
+        <span class="text-yellow-200">معا نحو النجاح</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modalBox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl p-5 w-full max-w-md space-y-4">
+      <h3 id="modalTitle" class="text-lg font-black text-yellow-300"></h3>
+      <div id="modalBody" class="text-sm space-y-2"></div>
+      <div id="modalActions" class="flex gap-2 justify-end pt-2 border-t border-white/15"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-950 text-yellow-300 border-2 border-yellow-400 font-black text-sm shadow-2xl whitespace-nowrap"></div>
+
+  <!-- PRINT AREA -->
+  <div id="printArea" class="hidden"></div>
+
+  <script>
+    const DB_KEY = 'HENNI_AUTO_ENTERPRISE_REAL_V1';
+    let reportPeriod = 'daily';
+    let saleLock = false;
+    let audioCtx = null;
+
+    const defaultDB = {
+      settings: {
+        storeName: 'HENNI AUTO',
+        currency: 'دج',
+        ownerName: 'Ahmed Henni',
+        ownerPhone: '0666300849',
+        theme: 'navy-gold',
+        bgImage: '',
+        avatar: '',
+        fontScale: 1,
+        lang: 'ar',
+        soundEnabled: false,
+        soundType: 'soft',
+        pin: ''
+      },
+      catalog: [],
+      sales: [],
+      returns: [],
+      expenses: [],
+      debts: [],
+      auditLog: []
+    };
+
+    let db = loadDB();
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultDB));
+        const p = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultDB)),
+          ...p,
+          settings: { ...defaultDB.settings, ...(p.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultDB));
+      }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        return true;
+      } catch (e) {
+        showToast('تعذر الحفظ في الذاكرة المحلية');
+        return false;
+      }
+    }
+
+    function addAudit(action, detail) {
+      db.auditLog.unshift({ id: Date.now() + Math.random(), action, detail, ts: new Date().toISOString() });
+      if (db.auditLog.length > 250) db.auditLog.pop();
+    }
+
+    const cur = () => db.settings.currency || 'دج';
+    const fmt = (n) => Number(n || 0).toLocaleString('fr-DZ', { maximumFractionDigits: 2 });
+    const dStr = (iso) => new Date(iso || Date.now()).toLocaleDateString('en-GB');
+    const tStr = (iso) => new Date(iso || Date.now()).toLocaleTimeString('en-GB', { hour12: false });
+    const isDay = (iso) => new Date(iso).toDateString() === new Date().toDateString();
+    const isWeek = (iso) => (Date.now() - new Date(iso).getTime()) <= 7 * 86400000;
+    const isMonth = (iso) => { const d = new Date(iso), n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear(); };
+    const isYear = (iso) => new Date(iso).getFullYear() === new Date().getFullYear();
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openModal(title, html, buttons) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const act = document.getElementById('modalActions');
+      act.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = b.class || 'px-4 py-2 rounded-xl font-bold bg-slate-600 text-white';
+        btn.textContent = b.text;
+        btn.onclick = b.onClick;
+        act.appendChild(btn);
+      });
+      const m = document.getElementById('modalBox');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('modalBox');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function playSound(force = false) {
+      if (!force && !db.settings.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        const type = db.settings.soundType || 'soft';
+        if (type === 'click') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(920, now);
+          gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.start(now); osc.stop(now + 0.035);
+        } else if (type === 'chime') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button')) playSound(false);
+    });
+
+    const i18n = {
+      ar: {
+        home: 'الرئيسية', menu_sales: 'مبيعات اليوم', sub_sales: 'بيع جديد',
+        menu_returns: 'الاسترداد', sub_returns: 'إرجاع القطع', menu_expenses: 'المصروف اليومي',
+        sub_expenses: 'مصاريف المحل', menu_debts: 'الديون', sub_debts: 'زبائن و تجار',
+        menu_reports: 'الاحصائيات', sub_reports: 'تقارير و أرباح', menu_catalog: 'كتالوج القطع',
+        sub_catalog: 'بحث و معلومات', menu_print: 'طباعة الفواتير', sub_print: 'تقارير و وصلات',
+        menu_exit: 'خروج', sub_exit: 'من التطبيق', menu_about: 'حول التطبيق',
+        sub_about: 'معلومات البرنامج', enter_pin: 'أدخل رمز الحماية (PIN) للدخول', unlock: 'فتح التطبيق'
+      },
+      fr: {
+        home: 'Accueil', menu_sales: 'Ventes du jour', sub_sales: 'Nouvelle vente',
+        menu_returns: 'Retours', sub_returns: 'Pièces retournées', menu_expenses: 'Dépenses',
+        sub_expenses: 'Charges magasin', menu_debts: 'Dettes', sub_debts: 'Clients & crédits',
+        menu_reports: 'Statistiques', sub_reports: 'Rapports & profits', menu_catalog: 'Catalogue',
+        sub_catalog: 'Stock & recherche', menu_print: 'Impression', sub_print: 'Factures & reçus',
+        menu_exit: 'Quitter', sub_exit: 'Verrouiller', menu_about: 'À propos',
+        sub_about: 'Infos programme', enter_pin: 'Entrez le code PIN', unlock: 'Déverrouiller'
+      },
+      en: {
+        home: 'Home', menu_sales: 'Today Sales', sub_sales: 'New sale',
+        menu_returns: 'Returns', sub_returns: 'Returned items', menu_expenses: 'Expenses',
+        sub_expenses: 'Daily costs', menu_debts: 'Debts', sub_debts: 'Customers & credit',
+        menu_reports: 'Reports', sub_reports: 'Analytics & profit', menu_catalog: 'Catalog',
+        sub_catalog: 'Stock & search', menu_print: 'Print', sub_print: 'Invoices & receipts',
+        menu_exit: 'Exit', sub_exit: 'Lock app', menu_about: 'About',
+        sub_about: 'App info', enter_pin: 'Enter PIN code to unlock', unlock: 'Unlock'
+      }
+    };
+
+    function applyLang() {
+      const lang = db.settings.lang || 'ar';
+      document.getElementById('htmlRoot').lang = lang;
+      document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const dict = i18n[lang] || i18n.ar;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+
+    function navigate(sec) {
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + sec);
+      if (target) target.classList.remove('hidden');
+      document.getElementById('subTopBar').classList.toggle('hidden', sec === 'home');
+
+      if (sec === 'sales') { syncCatalogLists(); renderSales(); }
+      if (sec === 'returns') { syncReturnSelect(); renderReturns(); }
+      if (sec === 'expenses') renderExpenses();
+      if (sec === 'debts') renderDebts();
+      if (sec === 'catalog') renderCatalog();
+      if (sec === 'reports') renderReports();
+      if (sec === 'settings') populateSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const d = now.toLocaleDateString('en-GB').replace(/\//g, ' / ');
+      const t = now.toLocaleTimeString('en-GB', { hour12: false });
+      document.getElementById('homeLiveDate').textContent = d;
+      document.getElementById('homeLiveTime').textContent = t;
+    }
+
+    function updateKPIs() {
+      const c = cur();
+      const salesT = db.sales.filter(s => isDay(s.ts)).reduce((a, b) => a + Number(b.total), 0);
+      const profitT = db.sales.filter(s => isDay(s.ts)).reduce((a, b) => a + Number(b.profit), 0);
+      const retT = db.returns.filter(r => isDay(r.ts)).reduce((a, b) => a + Number(b.price), 0);
+      const retPT = db.returns.filter(r => isDay(r.ts)).reduce((a, b) => a + Number(b.profit || 0), 0);
+      const expT = db.expenses.filter(e => isDay(e.ts)).reduce((a, b) => a + Number(b.amount), 0);
+
+      const adjSales = salesT - retT;
+      const netProfit = profitT - retPT - expT;
+
+      document.getElementById('kpiSales').textContent = fmt(adjSales) + ' ' + c;
+      document.getElementById('kpiProfit').textContent = fmt(netProfit) + ' ' + c;
+      document.getElementById('kpiExpenses').textContent = fmt(expT) + ' ' + c;
+      document.getElementById('kpiReturns').textContent = fmt(retT) + ' ' + c;
+      const badge = document.getElementById('salesBadge');
+      if (badge) badge.textContent = fmt(adjSales) + ' ' + c;
+    }
+
+    // CATALOG
+    function submitCatalog(e) {
+      e.preventDefault();
+      const editId = document.getElementById('catEditId').value;
+      const ref = document.getElementById('catRef').value.trim();
+      const name = document.getElementById('catName').value.trim();
+      const cost = parseFloat(document.getElementById('catCost').value) || 0;
+      const price = parseFloat(document.getElementById('catPrice').value) || 0;
+      const qty = parseInt(document.getElementById('catQty').value, 10) || 0;
+      if (editId) {
+        const item = db.catalog.find(x => x.id === editId);
+        if (item) { item.ref = ref; item.name = name; item.cost = cost; item.price = price; item.qty = qty; }
+      } else {
+        db.catalog.unshift({ id: 'C' + Date.now(), ref, name, cost, price, qty });
+      }
+      saveDB(); resetCatalogForm(); renderCatalog(); syncCatalogLists();
+      showToast('تم حفظ القطعة');
+    }
+    function editCatalog(id) {
+      const c = db.catalog.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('catEditId').value = c.id;
+      document.getElementById('catRef').value = c.ref;
+      document.getElementById('catName').value = c.name;
+      document.getElementById('catCost').value = c.cost;
+      document.getElementById('catPrice').value = c.price;
+      document.getElementById('catQty').value = c.qty;
+      document.getElementById('catCancelBtn').classList.remove('hidden');
+    }
+    function deleteCatalog(id) {
+      db.catalog = db.catalog.filter(x => x.id !== id);
+      saveDB(); renderCatalog(); syncCatalogLists(); showToast('تم حذف القطعة');
+    }
+    function resetCatalogForm() {
+      document.getElementById('catalogForm').reset();
+      document.getElementById('catEditId').value = '';
+      document.getElementById('catQty').value = 1;
+      document.getElementById('catCancelBtn').classList.add('hidden');
+    }
+    function syncCatalogLists() {
+      document.getElementById('catalogRefList').innerHTML = db.catalog.map(c => `<option value="${c.ref}">${c.name}</option>`).join('');
+      document.getElementById('catalogNameList').innerHTML = db.catalog.map(c => `<option value="${c.name}">${c.ref}</option>`).join('');
+    }
+    function renderCatalog() {
+      const c = cur();
+      const q = (document.getElementById('catSearch').value || '').trim().toLowerCase();
+      const items = db.catalog.filter(x => !q || x.name.toLowerCase().includes(q) || x.ref.toLowerCase().includes(q));
+      document.getElementById('catalogList').innerHTML = items.length ? items.map(x => `
+        <div class="p-3 rounded-xl bg-black/25 border border-white/15 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black">${x.name} <span class="text-xs text-sky-300">[${x.ref}]</span></div>
+            <div class="text-xs opacity-80">شراء: ${fmt(x.cost)} ${c} | بيع: ${fmt(x.price)} ${c} | مخزون: <strong class="text-green-400">${x.qty}</strong></div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="editCatalog('${x.id}')" class="px-2.5 py-1.5 rounded bg-sky-600 text-white text-xs"><i class="fas fa-edit"></i></button>
+            <button type="button" onclick="deleteCatalog('${x.id}')" class="px-2.5 py-1.5 rounded bg-red-600 text-white text-xs"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<div class="text-center opacity-70 py-5">الكتالوج فارغ</div>';
+    }
+
+    // SALES
+    function autofillSaleByRef() {
+      const ref = document.getElementById('saleRef').value.trim().toLowerCase();
+      const item = db.catalog.find(x => x.ref.toLowerCase() === ref);
+      if (item) {
+        document.getElementById('saleName').value = item.name;
+        document.getElementById('salePrice').value = item.price;
+        document.getElementById('saleCost').value = item.cost;
+        calcSaleMath();
+      }
+    }
+    function autofillSaleByName() {
+      const name = document.getElementById('saleName').value.trim().toLowerCase();
+      const item = db.catalog.find(x => x.name.toLowerCase() === name);
+      if (item) {
+        document.getElementById('saleRef').value = item.ref;
+        document.getElementById('salePrice').value = item.price;
+        document.getElementById('saleCost').value = item.cost;
+        calcSaleMath();
+      }
+    }
+    function calcSaleMath() {
+      const p = parseFloat(document.getElementById('salePrice').value) || 0;
+      const q = parseFloat(document.getElementById('saleQty').value) || 0;
+      const cost = parseFloat(document.getElementById('saleCost').value) || 0;
+      const total = p * q;
+      const costSum = cost * q;
+      document.getElementById('saleTotalPrev').textContent = fmt(total) + ' ' + cur();
+      document.getElementById('saleCostPrev').textContent = fmt(costSum) + ' ' + cur();
+      document.getElementById('saleProfitPrev').textContent = fmt(total - costSum) + ' ' + cur();
+    }
+    function submitSale(e) {
+      e.preventDefault();
+      if (saleLock) return;
+      saleLock = true;
+      const ref = document.getElementById('saleRef').value.trim();
+      const name = document.getElementById('saleName').value.trim();
+      const price = parseFloat(document.getElementById('salePrice').value) || 0;
+      const qty = parseInt(document.getElementById('saleQty').value, 10) || 1;
+      const cost = parseFloat(document.getElementById('saleCost').value) || 0;
+      const total = price * qty;
+      const profit = total - (cost * qty);
+
+      const catItem = db.catalog.find(x => (ref && x.ref.toLowerCase() === ref.toLowerCase()) || x.name.toLowerCase() === name.toLowerCase());
+      if (catItem) catItem.qty = Math.max(0, Number(catItem.qty) - qty);
+
+      db.sales.unshift({ id: 'S' + Date.now(), ref, name, price, qty, cost, total, profit, ts: new Date().toISOString() });
+      addAudit('بيع', `${name} × ${qty} = ${fmt(total)} ${cur()}`);
+      saveDB();
+      document.getElementById('saleForm').reset();
+      document.getElementById('saleQty').value = 1;
+      calcSaleMath();
+      renderSales();
+      updateKPIs();
+      showToast('تم تسجيل البيع');
+      setTimeout(() => { saleLock = false; }, 400);
+    }
+    function renderSales() {
+      const c = cur();
+      document.getElementById('salesList').innerHTML = db.sales.length ? db.sales.map(s => `
+        <div class="p-3 rounded-xl bg-black/25 border border-white/15 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black">${s.name} ${s.ref ? `<span class="text-xs text-sky-300">[${s.ref}]</span>` : ''}</div>
+            <div class="text-xs opacity-80">${s.qty} × ${fmt(s.price)} ${c} | ${dStr(s.ts)} ${tStr(s.ts)}</div>
+          </div>
+          <div class="text-left">
+            <div class="font-black text-green-400">${fmt(s.total)} ${c}</div>
+            <div class="text-xs text-yellow-300 font-bold">ربح: ${fmt(s.profit)} ${c}</div>
+          </div>
+        </div>
+      `).join('') : '<div class="text-center opacity-70 py-5">لا توجد مبيعات بعد</div>';
+    }
+
+    // RETURNS
+    function syncReturnSelect() {
+      document.getElementById('retSaleSelect').innerHTML = '<option value="">-- إدخال مباشر بدون ربط --</option>' +
+        db.sales.slice(0, 50).map(s => `<option value="${s.id}">${s.name} | ${fmt(s.total)} ${cur()} | ${dStr(s.ts)}</option>`).join('');
+    }
+    function onReturnSaleSelected() {
+      const s = db.sales.find(x => x.id === document.getElementById('retSaleSelect').value);
+      if (s) {
+        document.getElementById('retName').value = s.name;
+        document.getElementById('retPrice').value = s.total;
+        document.getElementById('retProfit').value = s.profit;
+      }
+    }
+    function submitReturn(e) {
+      e.preventDefault();
+      const saleId = document.getElementById('retSaleSelect').value || null;
+      const name = document.getElementById('retName').value.trim();
+      const price = parseFloat(document.getElementById('retPrice').value) || 0;
+      const profit = parseFloat(document.getElementById('retProfit').value) || 0;
+      const note = document.getElementById('retNote').value.trim();
+      db.returns.unshift({ id: 'R' + Date.now(), saleId, name, price, profit, note, ts: new Date().toISOString() });
+      addAudit('استرداد', `${name} = ${fmt(price)} ${cur()}`);
+      saveDB();
+      document.getElementById('returnForm').reset();
+      document.getElementById('retProfit').value = 0;
+      renderReturns();
+      updateKPIs();
+      showToast('تم تسجيل الاسترداد');
+    }
+    function renderReturns() {
+      const c = cur();
+      document.getElementById('returnsList').innerHTML = db.returns.length ? db.returns.map(r => `
+        <div class="p-3 rounded-xl bg-black/25 border border-sky-400/30 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black">${r.name}</div>
+            <div class="text-xs opacity-75">${r.note || 'إرجاع'} | ${dStr(r.ts)} ${tStr(r.ts)}</div>
+          </div>
+          <div class="font-black text-sky-400">-${fmt(r.price)} ${c}</div>
+        </div>
+      `).join('') : '<div class="text-center opacity-70 py-4">لا توجد استردادات</div>';
+
+      document.getElementById('auditLogList').innerHTML = db.auditLog.length ? db.auditLog.map(l => `
+        <div class="p-2 rounded bg-black/20 flex justify-between gap-2">
+          <span><strong class="text-yellow-300">[${l.action}]</strong> ${l.detail}</span>
+          <span class="opacity-60 shrink-0">${dStr(l.ts)} ${tStr(l.ts)}</span>
+        </div>
+      `).join('') : '<div class="opacity-60">لا يوجد سجل تدقيق</div>';
+    }
+
+    // EXPENSES
+    function submitExpense(e) {
+      e.preventDefault();
+      const editId = document.getElementById('expEditId').value;
+      const name = document.getElementById('expName').value.trim();
+      const cat = document.getElementById('expCat').value;
+      const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+      const note = document.getElementById('expNote').value.trim();
+      if (editId) {
+        const x = db.expenses.find(m => m.id === editId);
+        if (x) {
+          addAudit('تعديل مصروف', `${x.name} (${fmt(x.amount)}) → ${name} (${fmt(amount)})`);
+          x.name = name; x.cat = cat; x.amount = amount; x.note = note;
+        }
+      } else {
+        db.expenses.unshift({ id: 'E' + Date.now(), name, cat, amount, note, ts: new Date().toISOString() });
+        addAudit('مصروف', `${name} (${cat}) = ${fmt(amount)} ${cur()}`);
+      }
+      saveDB(); resetExpenseForm(); renderExpenses(); updateKPIs(); showToast('تم حفظ المصروف');
+    }
+    function editExpense(id) {
+      const x = db.expenses.find(m => m.id === id);
+      if (!x) return;
+      document.getElementById('expEditId').value = x.id;
+      document.getElementById('expName').value = x.name;
+      document.getElementById('expCat').value = x.cat;
+      document.getElementById('expAmount').value = x.amount;
+      document.getElementById('expNote').value = x.note || '';
+      document.getElementById('expCancelBtn').classList.remove('hidden');
+    }
+    function deleteExpense(id) {
+      const x = db.expenses.find(m => m.id === id);
+      if (!x) return;
+      openModal('حذف مصروف', `<p>هل تريد حذف <strong>${x.name}</strong>؟</p>`, [
+        { text: 'إلغاء', onClick: closeModal },
+        { text: 'حذف', class: 'px-4 py-2 rounded-xl font-bold bg-red-600 text-white', onClick: () => {
+          db.expenses = db.expenses.filter(m => m.id !== id);
+          addAudit('حذف مصروف', `${x.name} = ${fmt(x.amount)} ${cur()}`);
+          saveDB(); closeModal(); renderExpenses(); updateKPIs(); showToast('تم الحذف');
+        }}
+      ]);
+    }
+    function resetExpenseForm() {
+      document.getElementById('expenseForm').reset();
+      document.getElementById('expEditId').value = '';
+      document.getElementById('expCancelBtn').classList.add('hidden');
+    }
+    function renderExpenses() {
+      const c = cur();
+      const todaySum = db.expenses.filter(e => isDay(e.ts)).reduce((a, b) => a + Number(b.amount), 0);
+      const monthSum = db.expenses.filter(e => isMonth(e.ts)).reduce((a, b) => a + Number(b.amount), 0);
+      document.getElementById('expTodayTotal').textContent = fmt(todaySum) + ' ' + c;
+      document.getElementById('expMonthTotal').textContent = fmt(monthSum) + ' ' + c;
+      document.getElementById('expensesList').innerHTML = db.expenses.length ? db.expenses.map(e => `
+        <div class="p-3 rounded-xl bg-black/25 border border-orange-400/30 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black">${e.name} <span class="text-xs px-2 py-0.5 rounded bg-orange-500/30">${e.cat}</span></div>
+            <div class="text-xs opacity-75">${e.note || ''} | ${dStr(e.ts)} ${tStr(e.ts)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-orange-400">${fmt(e.amount)} ${c}</span>
+            <button type="button" onclick="editExpense('${e.id}')" class="px-2 py-1 rounded bg-sky-600 text-white text-xs"><i class="fas fa-edit"></i></button>
+            <button type="button" onclick="deleteExpense('${e.id}')" class="px-2 py-1 rounded bg-red-600 text-white text-xs"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<div class="text-center opacity-70 py-4">لا توجد مصاريف</div>';
+    }
+
+    // DEBTS
+    function calcDebtMath() {
+      const p = parseFloat(document.getElementById('debtPrice').value) || 0;
+      const q = parseFloat(document.getElementById('debtQty').value) || 0;
+      document.getElementById('debtTotalPrev').textContent = fmt(p * q);
+    }
+    function submitDebt(e) {
+      e.preventDefault();
+      const editId = document.getElementById('debtEditId').value;
+      const name = document.getElementById('debtName').value.trim();
+      const phone = document.getElementById('debtPhone').value.trim();
+      const item = document.getElementById('debtItem').value.trim();
+      const price = parseFloat(document.getElementById('debtPrice').value) || 0;
+      const qty = parseInt(document.getElementById('debtQty').value, 10) || 1;
+      const total = price * qty;
+      if (editId) {
+        const d = db.debts.find(x => x.id === editId);
+        if (d) { d.name = name; d.phone = phone; d.item = item; d.price = price; d.qty = qty; d.total = total; }
+      } else {
+        db.debts.unshift({ id: 'D' + Date.now(), name, phone, item, price, qty, total, payments: [], ts: new Date().toISOString() });
+        addAudit('دين جديد', `${name} - ${item} = ${fmt(total)} ${cur()}`);
+      }
+      saveDB(); resetDebtForm(); renderDebts(); showToast('تم حفظ الدين');
+    }
+    function editDebt(id) {
+      const d = db.debts.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('debtEditId').value = d.id;
+      document.getElementById('debtName').value = d.name;
+      document.getElementById('debtPhone').value = d.phone;
+      document.getElementById('debtItem').value = d.item;
+      document.getElementById('debtPrice').value = d.price;
+      document.getElementById('debtQty').value = d.qty;
+      calcDebtMath();
+      document.getElementById('debtCancelBtn').classList.remove('hidden');
+    }
+    function resetDebtForm() {
+      document.getElementById('debtForm').reset();
+      document.getElementById('debtEditId').value = '';
+      document.getElementById('debtQty').value = 1;
+      document.getElementById('debtCancelBtn').classList.add('hidden');
+      calcDebtMath();
+    }
+    function openPayModal(id) {
+      const d = db.debts.find(x => x.id === id);
+      if (!d) return;
+      const c = cur();
+      const paid = d.payments.reduce((a, b) => a + Number(b.amount), 0);
+      const rem = Math.max(0, d.total - paid);
+      openModal(`تسديد دفعة — ${d.name}`, `
+        <div>الأصلي: <strong>${fmt(d.total)} ${c}</strong> | المسدد: <strong class="text-green-400">${fmt(paid)} ${c}</strong> | المتبقي: <strong class="text-yellow-300">${fmt(rem)} ${c}</strong></div>
+        <input type="number" id="payInput" min="1" max="${rem}" step="any" value="${rem}" class="app-input mt-2">
+      `, [
+        { text: 'إلغاء', onClick: closeModal },
+        { text: 'تسديد وطباعة وصل', class: 'px-4 py-2 rounded-xl font-black bg-emerald-600 text-white', onClick: () => {
+          const amt = parseFloat(document.getElementById('payInput').value) || 0;
+          if (amt <= 0) return;
+          const pay = { id: 'RC-' + String(Date.now()).slice(-6), amount: amt, ts: new Date().toISOString() };
+          d.payments.push(pay);
+          addAudit('تسديد دين', `${d.name} دفع ${fmt(amt)} ${c}`);
+          saveDB(); closeModal(); renderDebts(); printReceipt(d.id, pay.id);
+        }}
+      ]);
+    }
+    function deleteDebt(id) {
+      const d = db.debts.find(x => x.id === id);
+      if (!d) return;
+      openModal('إلغاء الدين', `<p>تأكيد إلغاء دين <strong>${d.name}</strong>؟</p>`, [
+        { text: 'إلغاء', onClick: closeModal },
+        { text: 'تأكيد', class: 'px-4 py-2 rounded-xl font-bold bg-red-600 text-white', onClick: () => {
+          db.debts = db.debts.filter(x => x.id !== id);
+          addAudit('إلغاء دين', `${d.name} (${fmt(d.total)} ${cur()})`);
+          saveDB(); closeModal(); renderDebts(); showToast('تم إلغاء الدين');
+        }}
+      ]);
+    }
+    function printReceipt(debtId, payId) {
+      const d = db.debts.find(x => x.id === debtId);
+      if (!d) return;
+      const idx = d.payments.findIndex(p => p.id === payId);
+      const p = d.payments[idx];
+      if (!p) return;
+      const c = cur();
+      const prev = d.payments.slice(0, idx).reduce((a, b) => a + Number(b.amount), 0);
+      const rem = Math.max(0, d.total - prev - p.amount);
+      document.getElementById('printArea').innerHTML = `
+        <div style="font-family:Cairo,sans-serif;direction:rtl;max-width:420px;margin:auto;border:2px solid #000;padding:18px;border-radius:10px;">
+          <h2 style="text-align:center;margin:0;">👑 ${db.settings.storeName}</h2>
+          <p style="text-align:center;font-size:12px;">هاتف: ${db.settings.ownerPhone}</p><hr>
+          <p><strong>رقم الوصل:</strong> ${p.id} | <strong>التاريخ:</strong> ${dStr(p.ts)} ${tStr(p.ts)}</p>
+          <p><strong>المدين:</strong> ${d.name} (${d.phone})</p>
+          <p><strong>القطعة:</strong> ${d.item} × ${d.qty}</p><hr>
+          <p><strong>الدين الأصلي:</strong> ${fmt(d.total)} ${c}</p>
+          <p><strong>الدفعات السابقة:</strong> ${fmt(prev)} ${c}</p>
+          <p><strong>الدفعة الحالية:</strong> ${fmt(p.amount)} ${c}</p>
+          <p><strong>المتبقي:</strong> ${fmt(rem)} ${c}</p>
+        </div>`;
+      window.print();
+    }
+    function renderDebts() {
+      const c = cur();
+      let remSum = 0;
+      document.getElementById('debtsList').innerHTML = db.debts.length ? db.debts.map(d => {
+        const paid = d.payments.reduce((a, b) => a + Number(b.amount), 0);
+        const rem = Math.max(0, d.total - paid);
+        remSum += rem;
+        const clean = (d.phone || '').replace(/\D/g, '');
+        const wa = clean.startsWith('0') ? '213' + clean.slice(1) : clean;
+        return `
+        <div class="surface-card rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap justify-between gap-2 border-b border-white/15 pb-2">
+            <div>
+              <div class="text-lg font-black text-yellow-300">${d.name}</div>
+              <div class="text-xs opacity-85" dir="ltr">${d.phone} — ${d.item}</div>
+              <div class="flex gap-2 mt-2">
+                <a href="tel:${clean}" class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center"><i class="fas fa-phone text-xs"></i></a>
+                <a href="https://wa.me/${wa}" target="_blank" class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/${wa}?text=${encodeURIComponent('مرحباً ' + d.name + '، المتبقي: ' + fmt(rem) + ' ' + c)}" target="_blank" class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center"><i class="fas fa-comment-dots text-xs"></i></a>
+                <a href="sms:${clean}" class="w-8 h-8 rounded-full bg-sky-600 text-white flex items-center justify-center"><i class="fas fa-sms text-xs"></i></a>
+              </div>
+            </div>
+            <div class="text-left text-sm">
+              <div>الأصلي: <strong>${fmt(d.total)} ${c}</strong></div>
+              <div class="text-green-400">المسدد: <strong>${fmt(paid)} ${c}</strong></div>
+              <div class="text-yellow-300 font-black">المتبقي: ${fmt(rem)} ${c}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${rem > 0 ? `<button type="button" onclick="openPayModal('${d.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">تسديد دفعة</button>` : '<span class="px-3 py-1.5 rounded-lg bg-green-700/40 text-green-300 text-xs font-black">مسدد</span>'}
+            <button type="button" onclick="editDebt('${d.id}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold">تعديل</button>
+            <button type="button" onclick="deleteDebt('${d.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">إلغاء الدين</button>
+          </div>
+          ${d.payments.length ? `<div class="bg-black/25 rounded-xl p-2 space-y-1 text-xs">${d.payments.map(p => `<div class="flex justify-between"><span>${p.id} | ${fmt(p.amount)} ${c} | ${dStr(p.ts)}</span><button type="button" onclick="printReceipt('${d.id}','${p.id}')" class="px-2 py-0.5 rounded bg-slate-600 text-white">وصل</button></div>`).join('')}</div>` : ''}
+        </div>`;
+      }).join('') : '<div class="surface-card rounded-2xl p-6 text-center opacity-70">لا توجد ديون مسجلة</div>';
+      document.getElementById('totalRemainingDebts').textContent = fmt(remSum) + ' ' + c;
+    }
+
+    // REPORTS & PRINT
+    function setReportPeriod(p) {
+      reportPeriod = p;
+      document.querySelectorAll('.rep-btn').forEach(b => b.className = 'rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-white/15');
+      document.getElementById('rep-' + p).className = 'rep-btn px-3 py-1.5 rounded-lg text-xs font-black bg-yellow-400 text-slate-900';
+      renderReports();
+    }
+    function inPeriod(ts) {
+      if (reportPeriod === 'daily') return isDay(ts);
+      if (reportPeriod === 'weekly') return isWeek(ts);
+      if (reportPeriod === 'monthly') return isMonth(ts);
+      return isYear(ts);
+    }
+    function renderReports() {
+      const c = cur();
+      const sales = db.sales.filter(s => inPeriod(s.ts));
+      const rets = db.returns.filter(r => inPeriod(r.ts));
+      const exps = db.expenses.filter(e => inPeriod(e.ts));
+
+      const sSum = sales.reduce((a, b) => a + Number(b.total), 0);
+      const pSum = sales.reduce((a, b) => a + Number(b.profit), 0);
+      const rSum = rets.reduce((a, b) => a + Number(b.price), 0);
+      const rpSum = rets.reduce((a, b) => a + Number(b.profit || 0), 0);
+      const eSum = exps.reduce((a, b) => a + Number(b.amount), 0);
+      const net = pSum - rpSum - eSum;
+
+      const dTotal = db.debts.reduce((a, b) => a + Number(b.total), 0);
+      const dPaid = db.debts.reduce((a, b) => a + b.payments.reduce((x, y) => x + Number(y.amount), 0), 0);
+      const invVal = db.catalog.reduce((a, b) => a + Number(b.cost) * Number(b.qty), 0);
+
+      const cards = [
+        ['المبيعات', fmt(sSum) + ' ' + c, 'text-green-400'],
+        ['الاستردادات', fmt(rSum) + ' ' + c, 'text-sky-400'],
+        ['المصاريف', fmt(eSum) + ' ' + c, 'text-red-400'],
+        ['صافي الربح', fmt(net) + ' ' + c, 'text-yellow-300'],
+        ['الديون المتبقية', fmt(Math.max(0, dTotal - dPaid)) + ' ' + c, 'text-purple-300'],
+        ['قيمة المخزون', fmt(invVal) + ' ' + c, 'text-emerald-300']
+      ];
+      document.getElementById('reportsGrid').innerHTML = cards.map(x => `
+        <div class="p-3 rounded-xl bg-black/25 border border-white/15 text-center">
+          <div class="text-xs opacity-80">${x[0]}</div>
+          <div class="text-lg font-black ${x[2]}">${x[1]}</div>
+        </div>
+      `).join('');
+    }
+    function printDailyReport() {
+      const c = cur();
+      const sT = db.sales.filter(s => isDay(s.ts)).reduce((a, b) => a + Number(b.total), 0);
+      const rT = db.returns.filter(r => isDay(r.ts)).reduce((a, b) => a + Number(b.price), 0);
+      const eT = db.expenses.filter(e => isDay(e.ts)).reduce((a, b) => a + Number(b.amount), 0);
+      const pT = db.sales.filter(s => isDay(s.ts)).reduce((a, b) => a + Number(b.profit), 0) - db.returns.filter(r => isDay(r.ts)).reduce((a, b) => a + Number(b.profit || 0), 0) - eT;
+      document.getElementById('printArea').innerHTML = `<div style="font-family:Cairo,sans-serif;direction:rtl;padding:20px;"><h2>${db.settings.storeName} — تقرير اليوم (${dStr()})</h2><hr><p>المبيعات: ${fmt(sT)} ${c}</p><p>الاستردادات: ${fmt(rT)} ${c}</p><p>المصاريف: ${fmt(eT)} ${c}</p><p>الربح الصافي: ${fmt(pT)} ${c}</p></div>`;
+      window.print();
+    }
+    function printDebtsReport() {
+      const c = cur();
+      const rows = db.debts.map(d => {
+        const paid = d.payments.reduce((a, b) => a + Number(b.amount), 0);
+        return `<tr><td style="border:1px solid #000;padding:6px;">${d.name}</td><td style="border:1px solid #000;padding:6px;">${d.phone}</td><td style="border:1px solid #000;padding:6px;">${fmt(d.total - paid)} ${c}</td></tr>`;
+      }).join('');
+      document.getElementById('printArea').innerHTML = `<div style="font-family:Cairo,sans-serif;direction:rtl;padding:20px;"><h2>${db.settings.storeName} — كشف الديون</h2><table style="width:100%;border-collapse:collapse;"><tr><th style="border:1px solid #000;padding:6px;">المدين</th><th style="border:1px solid #000;padding:6px;">الهاتف</th><th style="border:1px solid #000;padding:6px;">المتبقي</th></tr>${rows || '<tr><td colspan="3" style="text-align:center;padding:8px;">لا توجد ديون</td></tr>'}</table></div>`;
+      window.print();
+    }
+
+    // SETTINGS
+    function applySettings() {
+      document.body.className = 'theme-' + (db.settings.theme || 'navy-gold');
+      document.documentElement.style.setProperty('--font-scale', db.settings.fontScale || 1);
+      if (db.settings.bgImage) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(6, 20, 56, 0.35), rgba(6, 20, 56, 0.45)), url('${db.settings.bgImage}')`;
+      } else {
+        document.body.style.backgroundImage = '';
+      }
+      const store = db.settings.storeName || 'HENNI AUTO';
+      const owner = db.settings.ownerName || 'Ahmed Henni';
+      const phone = db.settings.ownerPhone || '0666300849';
+      document.getElementById('homeBrandName').textContent = store;
+      document.getElementById('subBarBrand').textContent = store;
+      document.getElementById('lockStoreName').textContent = store;
+      document.getElementById('homeWelcomeText').textContent = 'Bienvenue ' + owner;
+      document.getElementById('homePhoneBadge').textContent = phone;
+      document.getElementById('aboutOwner').textContent = owner;
+      document.getElementById('aboutPhone').textContent = phone;
+      document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = cur());
+
+      const av = document.getElementById('homeAvatarMini');
+      if (db.settings.avatar) { av.src = db.settings.avatar; av.classList.remove('hidden'); }
+      else { av.classList.add('hidden'); }
+
+      applyLang();
+      updateKPIs();
+    }
+    function populateSettings() {
+      document.getElementById('setStoreName').value = db.settings.storeName || 'HENNI AUTO';
+      document.getElementById('setCurrency').value = db.settings.currency || 'دج';
+      document.getElementById('setOwnerName').value = db.settings.ownerName || 'Ahmed Henni';
+      document.getElementById('setOwnerPhone').value = db.settings.ownerPhone || '0666300849';
+      document.getElementById('setLang').value = db.settings.lang || 'ar';
+      document.getElementById('setFontScale').value = db.settings.fontScale || 1;
+      document.getElementById('fontScaleLabel').textContent = Math.round((db.settings.fontScale || 1) * 100) + '%';
+      document.getElementById('setSoundEnabled').checked = !!db.settings.soundEnabled;
+      document.getElementById('setSoundType').value = db.settings.soundType || 'soft';
+      document.getElementById('setPin').value = db.settings.pin || '';
+    }
+    function saveSettingsFromUI() {
+      db.settings.storeName = document.getElementById('setStoreName').value.trim() || 'HENNI AUTO';
+      db.settings.currency = document.getElementById('setCurrency').value.trim() || 'دج';
+      db.settings.ownerName = document.getElementById('setOwnerName').value.trim() || 'Ahmed Henni';
+      db.settings.ownerPhone = document.getElementById('setOwnerPhone').value.trim() || '0666300849';
+      db.settings.lang = document.getElementById('setLang').value;
+      db.settings.fontScale = parseFloat(document.getElementById('setFontScale').value) || 1;
+      document.getElementById('fontScaleLabel').textContent = Math.round(db.settings.fontScale * 100) + '%';
+      db.settings.soundEnabled = document.getElementById('setSoundEnabled').checked;
+      db.settings.soundType = document.getElementById('setSoundType').value;
+      saveDB(); applySettings(); showToast('تم حفظ الإعدادات');
+    }
+    function setTheme(theme) { db.settings.theme = theme; saveDB(); applySettings(); showToast('تم تغيير النمط'); }
+    function uploadBg(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { db.settings.bgImage = ev.target.result; if (saveDB()) { applySettings(); showToast('تم تعيين الخلفية'); } };
+      r.readAsDataURL(f);
+    }
+    function clearBg() { db.settings.bgImage = ''; saveDB(); applySettings(); showToast('تمت إزالة الخلفية'); }
+    function uploadAvatar(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { db.settings.avatar = ev.target.result; if (saveDB()) { applySettings(); showToast('تم تحديث الصورة الشخصية'); } };
+      r.readAsDataURL(f);
+    }
+    function savePin() {
+      const v = document.getElementById('setPin').value.trim();
+      if (!v) { showToast('أدخل رمز PIN أولاً'); return; }
+      db.settings.pin = v; saveDB(); showToast('تم حفظ رمز PIN');
+    }
+    function clearPin() { db.settings.pin = ''; document.getElementById('setPin').value = ''; saveDB(); showToast('تم إلغاء PIN'); }
+    function lockNow() {
+      if (!db.settings.pin) { showToast('عيّن رمز PIN أولاً'); return; }
+      document.getElementById('lockPinInput').value = '';
+      document.getElementById('lockError').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('lockScreen').classList.add('flex');
+    }
+    function exitOrLockApp() {
+      if (db.settings.pin) { lockNow(); return; }
+      openModal('خروج من التطبيق', '<p>يمكنك قفل التطبيق برمز PIN من الإعدادات أو العودة للشاشة الرئيسية.</p>', [
+        { text: 'البقاء', onClick: closeModal },
+        { text: 'الإعدادات', class: 'px-4 py-2 rounded-xl font-bold bg-blue-600 text-white', onClick: () => { closeModal(); navigate('settings'); } }
+      ]);
+    }
+    function unlockApp() {
+      if (document.getElementById('lockPinInput').value.trim() === db.settings.pin) {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('lockScreen').classList.remove('flex');
+      } else {
+        document.getElementById('lockError').classList.remove('hidden');
+      }
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `HENNI_AUTO_BACKUP_${new Date().toISOString().slice(0,10)}.json`; a.click();
+      URL.revokeObjectURL(url); showToast('تم تصدير النسخة الاحتياطية');
+    }
+    function importBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          db = { ...JSON.parse(JSON.stringify(defaultDB)), ...p, settings: { ...defaultDB.settings, ...(p.settings || {}) } };
+          saveDB(); applySettings(); populateSettings(); navigate('home'); showToast('تمت استعادة البيانات');
+        } catch (err) { showToast('ملف غير صالح'); }
+      };
+      r.readAsText(f);
+    }
+    function confirmWipeAll() {
+      openModal('مسح جميع البيانات', '<p>هل أنت متأكد من مسح كافة البيانات؟</p>', [
+        { text: 'إلغاء', onClick: closeModal },
+        { text: 'مسح الكل', class: 'px-4 py-2 rounded-xl font-bold bg-red-600 text-white', onClick: () => {
+          localStorage.removeItem(DB_KEY);
+          db = JSON.parse(JSON.stringify(defaultDB));
+          saveDB(); applySettings(); populateSettings(); closeModal(); navigate('home'); showToast('تم مسح البيانات');
+        }}
+      ]);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      applySettings();
+      populateSettings();
+      if (db.settings.pin) lockNow();
+    });
+  </script>
+</body>
+</html>
